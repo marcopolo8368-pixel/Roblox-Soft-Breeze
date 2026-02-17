@@ -107,22 +107,23 @@ local function createRain()
 		emitter.Name = "Rain"
 		emitter.Rate = 600
 		emitter.Lifetime = NumberRange.new(2.5, 3.5)
-		emitter.Speed = NumberRange.new(150, 250)
+		emitter.Speed = NumberRange.new(250, 350) -- High speed for line stretching
 		emitter.Size = NumberSequence.new({
-			NumberSequenceKeypoint.new(0, 0.1),
-			NumberSequenceKeypoint.new(0.4, 0.15),
-			NumberSequenceKeypoint.new(1, 0.08),
+			NumberSequenceKeypoint.new(0, 0.05), -- Very thin width for lines
+			NumberSequenceKeypoint.new(0.5, 0.06),
+			NumberSequenceKeypoint.new(1, 0.04),
 		})
 		emitter.Transparency = NumberSequence.new({
-			NumberSequenceKeypoint.new(0, 0.3),
-			NumberSequenceKeypoint.new(0.6, 0.4),
-			NumberSequenceKeypoint.new(1, 1)
+			NumberSequenceKeypoint.new(0, 0.1),
+			NumberSequenceKeypoint.new(0.5, 0.25),
+			NumberSequenceKeypoint.new(1, 0.9)
 		})
 		emitter.LightEmission = 0
 		emitter.Color = ColorSequence.new(Color3.fromRGB(100, 180, 255)) -- Blue rain lines
-		pcall(function() emitter.Acceleration = Vector3.new(0, -80, 0) end)
-		pcall(function() emitter.Direction = Vector3.new(0, -1, 0) end)
-		pcall(function() emitter.SpreadAngle = Vector2.new(5, 5) end)
+		pcall(function() emitter.Acceleration = Vector3.new(0, -100, 0) end) -- Strong gravity
+		pcall(function() emitter.Orientation = Enum.ParticleOrientation.VelocityParallel end) -- Stretch along motion for line effect
+		pcall(function() emitter.EmissionDirection = Enum.NormalId.Bottom end)
+		pcall(function() emitter.SpreadAngle = Vector2.new(3, 3) end)
 		emitter.Parent = part
 		return part
 	end)
